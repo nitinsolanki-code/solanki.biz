@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solanki Business | Partnership-Led Ecosystem — Capital, Advisory, Digital, Studios</title>
+    <meta name="description" content="Solanki Business is the commercial platform of the Solanki ecosystem. Partner with us across capital, advisory, digital, and creative studios to create new opportunities together.">
+    <meta property="og:title" content="Solanki Business | Partnership-Led Ecosystem">
+    <meta property="og:description" content="Connecting capital, expertise, technology and creativity to unlock new business opportunities.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://solanki.biz">
+    <link rel="canonical" href="https://solanki.biz/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23E2DBD6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%231A1C1E' letter-spacing='2'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Solanki Business",
+        "url": "https://solanki.biz",
+        "description": "The commercial and partnership platform of the Solanki ecosystem.",
+        "parentOrganization": {
+            "@type": "Organization",
+            "name": "Solanki Co",
+            "url": "https://solanki.co"
+        }
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #FCFAF7;
+            --bg-card: #E2DBD6;
+            --accent: #D4C4B0;
+            --text: #1A1C1E;
+            --text-mid: rgb(120, 110, 100);
+            --white: #FFFFFF;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 400;
+            line-height: 1.25;
+        }
+
+        a { color: inherit; }
+
+        /* ============================================
+           HEADER
+        ============================================ */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 18px 20px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+            background: rgba(252, 250, 247, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.scrolled {
+            border-bottom: 1px solid rgba(212, 196, 176, 0.3);
+        }
+
+        .hamburger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .hamburger-lines {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 20px;
+            height: 14px;
+        }
+
+        .hamburger-lines span {
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: var(--text);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hamburger-lines span:first-child { margin-bottom: 5px; }
+
+        .hamburger.active .hamburger-lines span:first-child {
+            transform: rotate(45deg) translate(2px, 2px);
+        }
+        .hamburger.active .hamburger-lines span:last-child {
+            transform: rotate(-45deg) translate(2px, -2px);
+        }
+
+        .header-logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            justify-self: center;
+        }
+
+        .logo-mark {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: var(--text);
+            width: 36px;
+            height: 36px;
+            background: var(--bg-card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 1px;
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 28px;
+            background: var(--accent);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .logo-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: var(--text);
+            letter-spacing: 3px;
+            padding-right: 3px;
+        }
+
+        .logo-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.5rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            letter-spacing: 1.5px;
+            padding-right: 1.5px;
+            margin-top: 3px;
+        }
+
+        .nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-desktop a {
+            font-size: 0.625rem;
+            font-weight: 400;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-desktop a:hover { opacity: 0.5; }
+        .nav-desktop a.active { opacity: 0.6; }
+
+        .header-right {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .connect-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid transparent;
+            text-decoration: none;
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 10px 14px;
+            min-height: 44px;
+            white-space: nowrap;
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .connect-btn:hover {
+            background: var(--accent);
+        }
+
+        /* ============================================
+           MOBILE NAV OVERLAY
+        ============================================ */
+        .nav-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--bg);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .nav-overlay a {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-overlay a:hover { opacity: 0.5; }
+
+        .nav-overlay .nav-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        /* ============================================
+           HERO
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+        }
+
+        .hero-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            max-width: 540px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--bg-card);
+            padding: 16px 32px;
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover { background: var(--accent); }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-mid);
+            padding: 16px 32px;
+            border: 1px solid var(--accent);
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-secondary:hover {
+            color: var(--text);
+            border-color: var(--text);
+        }
+
+        /* ============================================
+           SECTION SHARED
+        ============================================ */
+        section {
+            padding: 100px 24px;
+        }
+
+        .section-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 56px;
+        }
+
+        /* ============================================
+           MORA SOL BRAND CARDS
+        ============================================ */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .brand-card {
+            background: var(--bg-card);
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .brand-card:hover { transform: translateY(-2px); }
+
+        .brand-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+
+        .brand-tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-mid);
+        }
+
+        .brand-items {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        .brand-items li {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(212, 196, 176, 0.3);
+        }
+
+        .brand-items li:last-child { border-bottom: none; }
+
+        .brand-cta {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text);
+            text-decoration: none;
+            margin-top: auto;
+            padding-top: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .brand-cta:hover { opacity: 0.5; }
+        .brand-cta::after { content: ' →'; }
+
+        /* ============================================
+           PATHWAYS (What brings you to Solanki?)
+        ============================================ */
+        .pathways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .pathway-card {
+            border: 1px solid var(--accent);
+            padding: 28px 24px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pathway-card:hover {
+            background: var(--bg-card);
+            border-color: var(--bg-card);
+        }
+
+        .pathway-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .pathway-desc {
+            font-size: 0.78rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           DOMAIN ECOSYSTEM
+        ============================================ */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .eco-card {
+            padding: 32px;
+            border: 1px solid var(--accent);
+        }
+
+        .eco-card.active {
+            background: var(--bg-card);
+            border-color: var(--bg-card);
+        }
+
+        .eco-domain {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .eco-label {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-mid);
+            margin-bottom: 16px;
+        }
+
+        .eco-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .eco-list li {
+            font-size: 0.78rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            padding: 4px 0;
+        }
+
+        .eco-sub {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .eco-sub-card {
+            padding: 24px 32px;
+            background: rgba(226, 219, 214, 0.3);
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            padding: 60px 24px 40px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-mid);
+            margin-bottom: 32px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .footer-links a {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--text); }
+
+        .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+            margin: 0 auto 24px;
+        }
+
+        .footer-legal {
+            font-size: 0.7rem;
+            font-weight: 300;
+            color: var(--text-mid);
+        }
+
+        .footer-legal a {
+            color: var(--text-mid);
+            text-decoration: none;
+        }
+
+        .footer-legal a:hover { text-decoration: underline; }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (min-width: 768px) {
+            header { padding: 18px 48px; }
+            .nav-desktop { display: flex; }
+            .hamburger { display: none; }
+            section { padding: 120px 48px; }
+        }
+
+        @media (max-width: 600px) {
+            .ecosystem-grid { grid-template-columns: 1fr; }
+            .eco-sub { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <div class="hamburger-lines">
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+
+        <a href="/" class="header-logo">
+            <div class="logo-mark">S</div>
+            <div class="logo-divider"></div>
+            <div class="logo-text">
+                <span class="logo-name">SOLANKI</span>
+                <span class="logo-sub">BUSINESS</span>
+            </div>
+        </a>
+
+        <nav class="nav-desktop">
+            <a href="partnerships.html">Partnerships</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="network.html">Network</a>
+            <a href="https://solanki.co" target="_blank">About</a>
+        </nav>
+
+        <div class="header-right">
+            <a href="connect.html" class="connect-btn">Partner with us</a>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <div class="nav-overlay" id="navOverlay">
+        <a href="partnerships.html">Partnerships</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="network.html">Network</a>
+        <div class="nav-divider"></div>
+        <a href="connect.html">Connect</a>
+        <a href="https://solanki.co" target="_blank">solanki.co</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-label">A Partnership-Led Ecosystem</div>
+        <h1>Better business. Together.</h1>
+        <p>Connecting capital, expertise, technology and creativity to unlock new commercial opportunities.</p>
+        <div class="hero-ctas">
+            <a href="partnerships.html" class="btn-primary">Explore partnerships</a>
+            <a href="connect.html" class="btn-secondary">Connect with us</a>
+        </div>
+    </section>
+
+    <!-- MORA SOL BRANDS -->
+    <section id="brands">
+        <div class="section-inner">
+            <div class="section-label">The Mora Sol Ecosystem</div>
+            <h2 class="section-title">Four brands. One ecosystem.</h2>
+            <p class="section-desc">Each Mora Sol brand represents a distinct capability. Solanki.biz is where they come together commercially — through partnerships, products and shared opportunities.</p>
+
+            <div class="brands-grid">
+                <div class="brand-card">
+                    <div class="brand-label">Mora Sol</div>
+                    <div class="brand-name">Capital</div>
+                    <div class="brand-tagline">Invest and grow together.</div>
+                    <ul class="brand-items">
+                        <li>Investment partnerships</li>
+                        <li>Business acquisition opportunities</li>
+                        <li>Joint venture opportunities</li>
+                        <li>Capital and financing partnerships</li>
+                    </ul>
+                    <a href="partnerships.html#capital" class="brand-cta">Connect with capital</a>
+                </div>
+
+                <div class="brand-card">
+                    <div class="brand-label">Mora Sol</div>
+                    <div class="brand-name">Advisory</div>
+                    <div class="brand-tagline">Solve business challenges together.</div>
+                    <ul class="brand-items">
+                        <li>Independent consulting network</li>
+                        <li>Joint consulting engagements</li>
+                        <li>Executive and industry expertise</li>
+                        <li>Referral and delivery partnerships</li>
+                    </ul>
+                    <a href="partnerships.html#advisory" class="brand-cta">Explore advisory</a>
+                </div>
+
+                <div class="brand-card">
+                    <div class="brand-label">Mora Sol</div>
+                    <div class="brand-name">Digital</div>
+                    <div class="brand-tagline">Build and commercialize together.</div>
+                    <ul class="brand-items">
+                        <li>Software product marketplace</li>
+                        <li>AI applications and agents</li>
+                        <li>Developer partnerships</li>
+                        <li>Technology implementation</li>
+                    </ul>
+                    <a href="partnerships.html#digital" class="brand-cta">Bring tech to market</a>
+                </div>
+
+                <div class="brand-card">
+                    <div class="brand-label">Mora Sol</div>
+                    <div class="brand-name">Studios</div>
+                    <div class="brand-tagline">Create and communicate together.</div>
+                    <ul class="brand-items">
+                        <li>Creative partner network</li>
+                        <li>Branding and content packages</li>
+                        <li>Photography and video production</li>
+                        <li>Product launch services</li>
+                    </ul>
+                    <a href="partnerships.html#studios" class="brand-cta">Creative collaborations</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATHWAYS -->
+    <section id="pathways" style="background: var(--bg-card);">
+        <div class="section-inner">
+            <div class="section-label">Business Exchange</div>
+            <h2 class="section-title">What brings you to Solanki?</h2>
+            <p class="section-desc">Start with what you have or what you need. We'll help connect you with the right capabilities, partners and opportunities.</p>
+
+            <div class="pathways-grid">
+                <a href="connect.html?path=product" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have a product</div>
+                    <div class="pathway-desc">Help me commercialize and distribute it.</div>
+                </a>
+                <a href="connect.html?path=customers" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have customers</div>
+                    <div class="pathway-desc">Help me find products and services to offer.</div>
+                </a>
+                <a href="connect.html?path=problem" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have a business problem</div>
+                    <div class="pathway-desc">Help me find the right solution.</div>
+                </a>
+                <a href="connect.html?path=expertise" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have expertise</div>
+                    <div class="pathway-desc">Help me find commercial opportunities.</div>
+                </a>
+                <a href="connect.html?path=capital" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have capital</div>
+                    <div class="pathway-desc">Explore potential investment partnerships.</div>
+                </a>
+                <a href="connect.html?path=idea" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have a business idea</div>
+                    <div class="pathway-desc">Help me find the right partners.</div>
+                </a>
+                <a href="connect.html?path=delivery" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I have delivery capabilities</div>
+                    <div class="pathway-desc">Explore joint client engagements.</div>
+                </a>
+                <a href="connect.html?path=collaborate" class="pathway-card" style="background: var(--bg);">
+                    <div class="pathway-title">I want to collaborate</div>
+                    <div class="pathway-desc">Discover strategic partnership opportunities.</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section id="ecosystem">
+        <div class="section-inner">
+            <div class="section-label">The Solanki Ecosystem</div>
+            <h2 class="section-title">One brand. One ecosystem.</h2>
+            <p class="section-desc">Our domains work together — each serving a distinct purpose within a shared infrastructure.</p>
+
+            <div class="ecosystem-grid">
+                <div class="eco-card">
+                    <div class="eco-domain">solanki.co</div>
+                    <div class="eco-label">Corporate platform</div>
+                    <ul class="eco-list">
+                        <li>Brand and identity</li>
+                        <li>Capabilities and services</li>
+                        <li>Experience and credibility</li>
+                        <li>Thought leadership</li>
+                    </ul>
+                </div>
+
+                <div class="eco-card active">
+                    <div class="eco-domain">solanki.biz</div>
+                    <div class="eco-label">Commercial platform</div>
+                    <ul class="eco-list">
+                        <li>Partnerships</li>
+                        <li>Products and solutions</li>
+                        <li>Business opportunities</li>
+                        <li>Distribution network</li>
+                    </ul>
+                </div>
+
+                <div class="eco-sub">
+                    <div class="eco-sub-card">
+                        <div class="eco-domain">academy.solanki.co</div>
+                        <div class="eco-label">Education and personal mastery</div>
+                    </div>
+                    <div class="eco-sub-card">
+                        <div class="eco-domain">portal.solanki.co</div>
+                        <div class="eco-label">Client, investor and partner workspace</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-brand">SOLANKI.BIZ</div>
+        <div class="footer-tagline">Part of the Solanki ecosystem</div>
+        <div class="footer-links">
+            <a href="partnerships.html">Partnerships</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="network.html">Network</a>
+            <a href="connect.html">Connect</a>
+            <a href="https://solanki.co" target="_blank">solanki.co</a>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-legal">
+            &copy; 2027 Solanki Co. All rights reserved. &nbsp;·&nbsp;
+            <a href="https://solanki.co/privacy.html">Privacy</a> &nbsp;·&nbsp;
+            <a href="https://solanki.co/terms.html">Terms</a>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Mobile nav
+        const hamburger = document.getElementById('hamburger');
+        const navOverlay = document.getElementById('navOverlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navOverlay.classList.toggle('open');
+            document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : '';
+        });
+
+        navOverlay.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navOverlay.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+    </script>
+
+</body>
+</html>

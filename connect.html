@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect | Solanki Business</title>
+    <meta name="description" content="Start a conversation with the Solanki ecosystem. Tell us what you bring and what you're looking for.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23E2DBD6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%231A1C1E' letter-spacing='2'%3ES%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #FCFAF7; --bg-card: #E2DBD6; --accent: #D4C4B0; --text: #1A1C1E; --text-mid: rgb(120, 110, 100); --white: #FFFFFF; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; line-height: 1.25; }
+        a { color: inherit; }
+
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; background: rgba(252, 250, 247, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        header.scrolled { border-bottom: 1px solid rgba(212, 196, 176, 0.3); }
+        .hamburger { display: flex; align-items: center; gap: 10px; background: none; border: none; cursor: pointer; padding: 0; z-index: 1001; }
+        .hamburger-lines { display: flex; flex-direction: column; justify-content: center; width: 20px; height: 14px; }
+        .hamburger-lines span { display: block; width: 100%; height: 1px; background: var(--text); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hamburger-lines span:first-child { margin-bottom: 5px; }
+        .hamburger.active .hamburger-lines span:first-child { transform: rotate(45deg) translate(2px, 2px); }
+        .hamburger.active .hamburger-lines span:last-child { transform: rotate(-45deg) translate(2px, -2px); }
+        .header-logo { text-decoration: none; display: flex; align-items: center; gap: 0.6rem; justify-self: center; }
+        .logo-mark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 300; color: var(--text); width: 36px; height: 36px; background: var(--bg-card); border-radius: 50%; display: flex; align-items: center; justify-content: center; letter-spacing: 1px; }
+        .logo-divider { width: 1px; height: 28px; background: var(--accent); }
+        .logo-text { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+        .logo-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 300; color: var(--text); letter-spacing: 3px; padding-right: 3px; }
+        .logo-sub { font-family: 'Inter', sans-serif; font-size: 0.5rem; font-weight: 300; color: var(--text-mid); letter-spacing: 1.5px; padding-right: 1.5px; margin-top: 3px; }
+        .nav-desktop { display: none; align-items: center; gap: 40px; }
+        .nav-desktop a { font-size: 0.625rem; font-weight: 400; color: var(--text); text-decoration: none; letter-spacing: 1.2px; text-transform: uppercase; transition: opacity 0.4s; }
+        .nav-desktop a:hover { opacity: 0.5; }
+        .nav-desktop a.active { opacity: 0.6; }
+        .header-right { display: flex; justify-content: flex-end; }
+        .connect-btn-header { display: inline-flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; background: var(--bg-card); color: var(--text); border: 1px solid transparent; text-decoration: none; font-size: 0.6rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 14px; min-height: 44px; white-space: nowrap; transition: all 200ms; }
+        .connect-btn-header:hover { background: var(--accent); }
+
+        .nav-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg); z-index: 999; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 32px; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+        .nav-overlay.open { opacity: 1; pointer-events: all; }
+        .nav-overlay a { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.8rem; font-weight: 300; color: var(--text); text-decoration: none; letter-spacing: 2px; transition: opacity 0.3s; }
+        .nav-overlay a:hover { opacity: 0.5; }
+        .nav-overlay .nav-divider { width: 40px; height: 1px; background: var(--accent); }
+
+        .page-hero { padding: 160px 24px 60px; text-align: center; }
+        .page-hero .section-label { font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 16px; }
+        .page-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; letter-spacing: 1px; margin-bottom: 20px; }
+        .page-hero p { font-size: 0.95rem; font-weight: 300; color: var(--text-mid); max-width: 560px; margin: 0 auto; line-height: 1.8; }
+
+        .form-section { padding: 40px 24px 120px; }
+        .form-container { max-width: 640px; margin: 0 auto; }
+
+        .form-group { margin-bottom: 32px; }
+        .form-group label { display: block; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 10px; }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--accent);
+            padding: 12px 0;
+            outline: none;
+            transition: border-color 0.3s;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-bottom-color: var(--text);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23786E64' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 4px center;
+            padding-right: 24px;
+        }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+        .form-submit {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text);
+            background: var(--bg-card);
+            border: none;
+            padding: 16px 40px;
+            cursor: pointer;
+            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-submit:hover { background: var(--accent); }
+
+        .form-note {
+            font-size: 0.75rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        .direct-contact {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 48px 0;
+            border-top: 1px solid var(--accent);
+            text-align: center;
+        }
+
+        .direct-contact p {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            margin-bottom: 8px;
+        }
+
+        .direct-contact a {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text);
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .direct-contact a:hover { opacity: 0.5; }
+
+        footer { padding: 60px 24px 40px; text-align: center; }
+        .footer-brand { font-family: 'Inter', sans-serif; font-size: 0.55rem; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+        .footer-tagline { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1rem; font-weight: 400; color: var(--text-mid); margin-bottom: 32px; }
+        .footer-links { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; }
+        .footer-links a { font-size: 0.65rem; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--text); }
+        .footer-divider { width: 40px; height: 1px; background: var(--accent); margin: 0 auto 24px; }
+        .footer-legal { font-size: 0.7rem; font-weight: 300; color: var(--text-mid); }
+        .footer-legal a { color: var(--text-mid); text-decoration: none; }
+        .footer-legal a:hover { text-decoration: underline; }
+
+        @media (min-width: 768px) { header { padding: 18px 48px; } .nav-desktop { display: flex; } .hamburger { display: none; } .form-section, .page-hero { padding-left: 48px; padding-right: 48px; } }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <button class="hamburger" id="hamburger" aria-label="Menu"><div class="hamburger-lines"><span></span><span></span></div></button>
+        <a href="/" class="header-logo"><div class="logo-mark">S</div><div class="logo-divider"></div><div class="logo-text"><span class="logo-name">SOLANKI</span><span class="logo-sub">BUSINESS</span></div></a>
+        <nav class="nav-desktop"><a href="partnerships.html">Partnerships</a><a href="solutions.html">Solutions</a><a href="network.html">Network</a><a href="https://solanki.co" target="_blank">About</a></nav>
+        <div class="header-right"><a href="connect.html" class="connect-btn-header active">Partner with us</a></div>
+    </header>
+    <div class="nav-overlay" id="navOverlay"><a href="partnerships.html">Partnerships</a><a href="solutions.html">Solutions</a><a href="network.html">Network</a><div class="nav-divider"></div><a href="connect.html">Connect</a><a href="https://solanki.co" target="_blank">solanki.co</a></div>
+
+    <div class="page-hero">
+        <div class="section-label">Connect</div>
+        <h1>Let's explore what's possible.</h1>
+        <p>Tell us what you bring and what you're looking for. Every partnership starts with a conversation.</p>
+    </div>
+
+    <div class="form-section">
+        <form class="form-container" action="https://formspree.io/f/PLACEHOLDER" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company" placeholder="Company or organization">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Optional">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="interest">What brings you to Solanki?</label>
+                <select id="interest" name="interest" required>
+                    <option value="" disabled selected>Select one</option>
+                    <option value="product">I have a product to commercialize</option>
+                    <option value="customers">I have customers and need offerings</option>
+                    <option value="problem">I have a business problem to solve</option>
+                    <option value="expertise">I have expertise to offer</option>
+                    <option value="capital">I have capital to invest</option>
+                    <option value="idea">I have a business idea</option>
+                    <option value="delivery">I have delivery capabilities</option>
+                    <option value="collaborate">I want to explore partnerships</option>
+                    <option value="solution">I'm interested in a specific solution</option>
+                    <option value="network">I'd like to join the network</option>
+                    <option value="other">Something else</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="brand">Which Mora Sol brand is most relevant?</label>
+                <select id="brand" name="brand">
+                    <option value="" disabled selected>Select one (optional)</option>
+                    <option value="capital">Capital — Investment and acquisitions</option>
+                    <option value="advisory">Advisory — Consulting and expertise</option>
+                    <option value="digital">Digital — Software and technology</option>
+                    <option value="studios">Studios — Creative and content</option>
+                    <option value="multiple">Multiple brands</option>
+                    <option value="unsure">Not sure yet</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Tell us more</label>
+                <textarea id="message" name="message" required placeholder="What do you bring, what are you looking for, and how can we help?"></textarea>
+            </div>
+
+            <input type="hidden" name="source" value="solanki.biz">
+            <input type="hidden" id="path" name="path" value="">
+
+            <button type="submit" class="form-submit">Send inquiry</button>
+            <p class="form-note">We review every inquiry personally. Expect a response within two business days.</p>
+        </form>
+
+        <div class="direct-contact">
+            <p>Prefer to reach out directly?</p>
+            <a href="mailto:nitin@solanki.co">nitin@solanki.co</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-brand">SOLANKI.BIZ</div>
+        <div class="footer-tagline">Part of the Solanki ecosystem</div>
+        <div class="footer-links"><a href="partnerships.html">Partnerships</a><a href="solutions.html">Solutions</a><a href="network.html">Network</a><a href="connect.html">Connect</a><a href="https://solanki.co" target="_blank">solanki.co</a></div>
+        <div class="footer-divider"></div>
+        <div class="footer-legal">&copy; 2027 Solanki Co. All rights reserved. &nbsp;·&nbsp; <a href="https://solanki.co/privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="https://solanki.co/terms.html">Terms</a></div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header'); window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 20); });
+        const hamburger = document.getElementById('hamburger'); const navOverlay = document.getElementById('navOverlay');
+        hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navOverlay.classList.toggle('open'); document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : ''; });
+        navOverlay.querySelectorAll('a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); navOverlay.classList.remove('open'); document.body.style.overflow = ''; }); });
+
+        // Pre-select interest from URL params
+        const params = new URLSearchParams(window.location.search);
+        const pathParam = params.get('path');
+        const solutionParam = params.get('solution');
+        if (pathParam) {
+            document.getElementById('path').value = pathParam;
+            const interestSelect = document.getElementById('interest');
+            for (let opt of interestSelect.options) {
+                if (opt.value === pathParam) { opt.selected = true; break; }
+            }
+        }
+        if (solutionParam) {
+            document.getElementById('path').value = 'solution:' + solutionParam;
+            const interestSelect = document.getElementById('interest');
+            for (let opt of interestSelect.options) {
+                if (opt.value === 'solution') { opt.selected = true; break; }
+            }
+        }
+    </script>
+</body>
+</html>
