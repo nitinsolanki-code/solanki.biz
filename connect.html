@@ -37,9 +37,13 @@
       </div>
     </div>
 
-    <form id="connectForm" action="https://formspree.io/f/PLACEHOLDER" method="POST" style="display:flex;flex-direction:column;gap:56px;border-top:2px solid var(--charcoal);padding-top:36px">
+    <form id="connectForm" action="https://formspree.io/f/mdaljpbe" method="POST" style="display:flex;flex-direction:column;gap:56px;border-top:2px solid var(--charcoal);padding-top:36px">
+      <input type="hidden" name="_source" value="solanki.biz">
+      <input type="hidden" name="_brand" id="hiddenBrand" value="">
+      <input type="hidden" name="_subject" id="hiddenSubject" value="Solanki Business inquiry">
       <input type="hidden" name="path" id="hiddenPath" value="">
       <input type="hidden" name="regarding" id="hiddenAbout" value="">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <p id="aboutNote" hidden style="font-size:15px;line-height:1.5;padding:14px 18px;background:var(--linen);margin:-20px 0 -24px">Regarding: <strong id="aboutText" style="font-weight:500"></strong></p>
 
       <!-- STEP 1: Choose path -->
@@ -111,6 +115,8 @@
   function render() {
     const cur = PATHS[currentPath];
     document.getElementById('hiddenPath').value = currentPath;
+    document.getElementById('hiddenBrand').value = cur.brand;
+    document.getElementById('hiddenSubject').value = cur.brand + ' inquiry from solanki.biz';
     document.getElementById('stepTitle').textContent = cur.stepTitle;
     document.getElementById('q1Label').textContent = cur.q1;
     document.getElementById('q1').placeholder = cur.q1ph;
@@ -156,17 +162,21 @@
       document.getElementById('aboutNote').hidden = false;
     }
     render();
-    /* Until a form endpoint is connected, the inquiry opens as a ready-to-send email. */
     var form = document.getElementById('connectForm');
     form.addEventListener('submit', function (e) {
-      if (form.action.indexOf('PLACEHOLDER') === -1) return;
       e.preventDefault();
-      var cur = PATHS[currentPath], v = function (id) { return document.getElementById(id).value.trim(); };
-      var lines = [cur.label, about ? 'Regarding: ' + about : '', '', cur.q1 + ': ' + v('q1'),
-        cur.pillLabel + ': ' + (currentPill || '-'), cur.q2 + ':', v('q2'), '',
-        'Name: ' + v('nm'), 'Email: ' + v('em'), 'Company: ' + v('co'), 'Phone: ' + v('ph')].filter(function (l, i) { return l !== '' || i === 2 || i === 7; });
-      location.href = 'mailto:nitin@solanki.co?subject=' + encodeURIComponent('Solanki Business inquiry: ' + (about || cur.brand)) + '&body=' + encodeURIComponent(lines.join('\n'));
-      document.getElementById('routeNote').textContent = 'Your email app should open with the inquiry ready to send. If it does not, write to nitin@solanki.co.';
+      var btn = form.querySelector('[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var data = new FormData(form);
+      data.append('_submission_id', crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36));
+      fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} })
+      .then(function(r) {
+        if (r.ok) {
+          form.innerHTML = '<div style="padding:40px 0;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center"><h2 style="font:400 clamp(28px,3.5vw,42px)/1.1 \'Cormorant Garamond\',serif">Thank you.</h2><p style="font-size:16px;line-height:1.6;color:var(--bark);max-width:400px">Your inquiry has been received. We will follow up within two business days.</p></div>';
+          window.scrollTo({ top: form.offsetTop - 120, behavior:'smooth' });
+        } else { btn.disabled=false; btn.textContent='Send inquiry'; alert('There was a problem sending your inquiry. Please email nitin@solanki.co directly.'); }
+      })
+      .catch(function() { btn.disabled=false; btn.textContent='Send inquiry'; alert('There was a problem sending your inquiry. Please email nitin@solanki.co directly.'); });
     });
   }
   document.addEventListener('DOMContentLoaded', init);
