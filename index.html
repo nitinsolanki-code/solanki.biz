@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 
     <script type="application/ld+json">
     {
@@ -31,240 +32,7 @@
     </script>
 
     <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --bg: #FCFAF7;
-            --bg-card: #E2DBD6;
-            --accent: #D4C4B0;
-            --text: #1A1C1E;
-            --text-mid: rgb(120, 110, 100);
-            --white: #FFFFFF;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-weight: 400;
-            line-height: 1.25;
-        }
-
-        a { color: inherit; }
-
-        /* ============================================
-           HEADER
-        ============================================ */
-        header {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 1000;
-            padding: 18px 20px;
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 12px;
-            background: rgba(252, 250, 247, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        header.scrolled {
-            border-bottom: 1px solid rgba(212, 196, 176, 0.3);
-        }
-
-        .hamburger {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 1001;
-        }
-
-        .hamburger-lines {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            width: 20px;
-            height: 14px;
-        }
-
-        .hamburger-lines span {
-            display: block;
-            width: 100%;
-            height: 1px;
-            background: var(--text);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .hamburger-lines span:first-child { margin-bottom: 5px; }
-
-        .hamburger.active .hamburger-lines span:first-child {
-            transform: rotate(45deg) translate(2px, 2px);
-        }
-        .hamburger.active .hamburger-lines span:last-child {
-            transform: rotate(-45deg) translate(2px, -2px);
-        }
-
-        .header-logo {
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            justify-self: center;
-        }
-
-        .logo-mark {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.4rem;
-            font-weight: 300;
-            color: var(--text);
-            width: 36px;
-            height: 36px;
-            background: var(--bg-card);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            letter-spacing: 1px;
-        }
-
-        .logo-divider {
-            width: 1px;
-            height: 28px;
-            background: var(--accent);
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            line-height: 1;
-        }
-
-        .logo-name {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.15rem;
-            font-weight: 300;
-            color: var(--text);
-            letter-spacing: 3px;
-            padding-right: 3px;
-        }
-
-        .logo-sub {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.5rem;
-            font-weight: 300;
-            color: var(--text-mid);
-            letter-spacing: 1.5px;
-            padding-right: 1.5px;
-            margin-top: 3px;
-        }
-
-        .nav-desktop {
-            display: none;
-            align-items: center;
-            gap: 40px;
-        }
-
-        .nav-desktop a {
-            font-size: 0.625rem;
-            font-weight: 400;
-            color: var(--text);
-            text-decoration: none;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .nav-desktop a:hover { opacity: 0.5; }
-        .nav-desktop a.active { opacity: 0.6; }
-
-        .header-right {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .connect-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-card);
-            color: var(--text);
-            border: 1px solid transparent;
-            text-decoration: none;
-            font-size: 0.6rem;
-            font-weight: 400;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 10px 14px;
-            min-height: 44px;
-            white-space: nowrap;
-            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .connect-btn:hover {
-            background: var(--accent);
-        }
-
-        /* ============================================
-           MOBILE NAV OVERLAY
-        ============================================ */
-        .nav-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: var(--bg);
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 32px;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .nav-overlay.open {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        .nav-overlay a {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.8rem;
-            font-weight: 300;
-            color: var(--text);
-            text-decoration: none;
-            letter-spacing: 2px;
-            transition: opacity 0.3s;
-        }
-
-        .nav-overlay a:hover { opacity: 0.5; }
-
-        .nav-overlay .nav-divider {
-            width: 40px;
-            height: 1px;
-            background: var(--accent);
-        }
-
-        /* ============================================
-           HERO
-        ============================================ */
+        /* HOME — Hero */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -274,7 +42,6 @@
             text-align: center;
             padding: 120px 24px 80px;
         }
-
         .hero-label {
             font-family: 'Inter', sans-serif;
             font-size: 0.6rem;
@@ -284,7 +51,6 @@
             color: var(--text-mid);
             margin-bottom: 32px;
         }
-
         .hero h1 {
             font-size: clamp(2rem, 5vw, 3.5rem);
             font-weight: 300;
@@ -292,7 +58,6 @@
             margin-bottom: 24px;
             max-width: 700px;
         }
-
         .hero p {
             font-size: 0.95rem;
             font-weight: 300;
@@ -301,7 +66,6 @@
             line-height: 1.8;
             margin-bottom: 48px;
         }
-
         .hero-ctas {
             display: flex;
             gap: 16px;
@@ -309,89 +73,12 @@
             justify-content: center;
         }
 
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: var(--text);
-            background: var(--bg-card);
-            padding: 16px 32px;
-            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .btn-primary:hover { background: var(--accent); }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: var(--text-mid);
-            padding: 16px 32px;
-            border: 1px solid var(--accent);
-            transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .btn-secondary:hover {
-            color: var(--text);
-            border-color: var(--text);
-        }
-
-        /* ============================================
-           SECTION SHARED
-        ============================================ */
-        section {
-            padding: 100px 24px;
-        }
-
-        .section-inner {
-            max-width: 960px;
-            margin: 0 auto;
-        }
-
-        .section-label {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.55rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text-mid);
-            margin-bottom: 16px;
-        }
-
-        .section-title {
-            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-            font-weight: 300;
-            margin-bottom: 20px;
-        }
-
-        .section-desc {
-            font-size: 0.9rem;
-            font-weight: 300;
-            color: var(--text-mid);
-            line-height: 1.8;
-            max-width: 600px;
-            margin-bottom: 56px;
-        }
-
-        /* ============================================
-           MORA SOL BRAND CARDS
-        ============================================ */
+        /* HOME — Mora Sol Brand Cards */
         .brands-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
         }
-
         .brand-card {
             background: var(--bg-card);
             padding: 40px 32px;
@@ -400,9 +87,7 @@
             gap: 16px;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
         .brand-card:hover { transform: translateY(-2px); }
-
         .brand-label {
             font-family: 'Inter', sans-serif;
             font-size: 0.55rem;
@@ -411,13 +96,7 @@
             text-transform: uppercase;
             color: var(--text-mid);
         }
-
-        .brand-name {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.4rem;
-            font-weight: 400;
-        }
-
+        .brand-name { font-size: 1.4rem; }
         .brand-tagline {
             font-family: 'Cormorant Garamond', Georgia, serif;
             font-size: 1rem;
@@ -425,13 +104,7 @@
             font-style: italic;
             color: var(--text-mid);
         }
-
-        .brand-items {
-            list-style: none;
-            padding: 0;
-            margin-top: 8px;
-        }
-
+        .brand-items { list-style: none; padding: 0; margin-top: 8px; }
         .brand-items li {
             font-size: 0.8rem;
             font-weight: 300;
@@ -439,9 +112,7 @@
             padding: 6px 0;
             border-bottom: 1px solid rgba(212, 196, 176, 0.3);
         }
-
         .brand-items li:last-child { border-bottom: none; }
-
         .brand-cta {
             font-family: 'Inter', sans-serif;
             font-size: 0.6rem;
@@ -454,19 +125,15 @@
             padding-top: 16px;
             transition: opacity 0.3s;
         }
-
         .brand-cta:hover { opacity: 0.5; }
         .brand-cta::after { content: ' →'; }
 
-        /* ============================================
-           PATHWAYS (What brings you to Solanki?)
-        ============================================ */
+        /* HOME — Pathways */
         .pathways-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
         }
-
         .pathway-card {
             border: 1px solid var(--accent);
             padding: 28px 24px;
@@ -474,19 +141,16 @@
             color: var(--text);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
         .pathway-card:hover {
             background: var(--bg-card);
             border-color: var(--bg-card);
         }
-
         .pathway-title {
             font-family: 'Inter', sans-serif;
             font-size: 0.85rem;
             font-weight: 400;
             margin-bottom: 8px;
         }
-
         .pathway-desc {
             font-size: 0.78rem;
             font-weight: 300;
@@ -494,25 +158,14 @@
             line-height: 1.6;
         }
 
-        /* ============================================
-           DOMAIN ECOSYSTEM
-        ============================================ */
+        /* HOME — Ecosystem */
         .ecosystem-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
         }
-
-        .eco-card {
-            padding: 32px;
-            border: 1px solid var(--accent);
-        }
-
-        .eco-card.active {
-            background: var(--bg-card);
-            border-color: var(--bg-card);
-        }
-
+        .eco-card { padding: 32px; border: 1px solid var(--accent); }
+        .eco-card.active { background: var(--bg-card); border-color: var(--bg-card); }
         .eco-domain {
             font-family: 'Inter', sans-serif;
             font-size: 0.65rem;
@@ -521,7 +174,6 @@
             text-transform: uppercase;
             margin-bottom: 8px;
         }
-
         .eco-label {
             font-family: 'Cormorant Garamond', Georgia, serif;
             font-size: 1.1rem;
@@ -529,106 +181,10 @@
             color: var(--text-mid);
             margin-bottom: 16px;
         }
-
-        .eco-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .eco-list li {
-            font-size: 0.78rem;
-            font-weight: 300;
-            color: var(--text-mid);
-            padding: 4px 0;
-        }
-
-        .eco-sub {
-            grid-column: 1 / -1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .eco-sub-card {
-            padding: 24px 32px;
-            background: rgba(226, 219, 214, 0.3);
-        }
-
-        /* ============================================
-           FOOTER
-        ============================================ */
-        footer {
-            padding: 60px 24px 40px;
-            text-align: center;
-        }
-
-        .footer-brand {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.55rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text-mid);
-            margin-bottom: 8px;
-        }
-
-        .footer-tagline {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--text-mid);
-            margin-bottom: 32px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            flex-wrap: wrap;
-            margin-bottom: 32px;
-        }
-
-        .footer-links a {
-            font-size: 0.65rem;
-            font-weight: 400;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--text-mid);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover { color: var(--text); }
-
-        .footer-divider {
-            width: 40px;
-            height: 1px;
-            background: var(--accent);
-            margin: 0 auto 24px;
-        }
-
-        .footer-legal {
-            font-size: 0.7rem;
-            font-weight: 300;
-            color: var(--text-mid);
-        }
-
-        .footer-legal a {
-            color: var(--text-mid);
-            text-decoration: none;
-        }
-
-        .footer-legal a:hover { text-decoration: underline; }
-
-        /* ============================================
-           RESPONSIVE
-        ============================================ */
-        @media (min-width: 768px) {
-            header { padding: 18px 48px; }
-            .nav-desktop { display: flex; }
-            .hamburger { display: none; }
-            section { padding: 120px 48px; }
-        }
+        .eco-list { list-style: none; padding: 0; }
+        .eco-list li { font-size: 0.78rem; font-weight: 300; color: var(--text-mid); padding: 4px 0; }
+        .eco-sub { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .eco-sub-card { padding: 24px 32px; background: rgba(226, 219, 214, 0.3); }
 
         @media (max-width: 600px) {
             .ecosystem-grid { grid-template-columns: 1fr; }
@@ -641,12 +197,8 @@
     <!-- HEADER -->
     <header id="header">
         <button class="hamburger" id="hamburger" aria-label="Menu">
-            <div class="hamburger-lines">
-                <span></span>
-                <span></span>
-            </div>
+            <div class="hamburger-lines"><span></span><span></span></div>
         </button>
-
         <a href="/" class="header-logo">
             <div class="logo-mark">S</div>
             <div class="logo-divider"></div>
@@ -655,14 +207,12 @@
                 <span class="logo-sub">BUSINESS</span>
             </div>
         </a>
-
         <nav class="nav-desktop">
             <a href="partnerships.html">Partnerships</a>
             <a href="solutions.html">Solutions</a>
             <a href="network.html">Network</a>
             <a href="https://solanki.co" target="_blank">About</a>
         </nav>
-
         <div class="header-right">
             <a href="connect.html" class="connect-btn">Partner with us</a>
         </div>
@@ -859,30 +409,6 @@
         </div>
     </footer>
 
-    <script>
-        // Header scroll effect
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 20);
-        });
-
-        // Mobile nav
-        const hamburger = document.getElementById('hamburger');
-        const navOverlay = document.getElementById('navOverlay');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navOverlay.classList.toggle('open');
-            document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : '';
-        });
-
-        navOverlay.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navOverlay.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        });
-    </script>
-
+    <script src="nav.js"></script>
 </body>
 </html>
