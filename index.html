@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solanki Business | Partnership-Led Ecosystem — Capital, Advisory, Digital, Studios</title>
-    <meta name="description" content="Solanki Business is the commercial platform of the Solanki ecosystem. Partner with us across capital, advisory, digital, and creative studios to create new opportunities together.">
-    <meta property="og:title" content="Solanki Business | Partnership-Led Ecosystem">
-    <meta property="og:description" content="Connecting capital, expertise, technology and creativity to unlock new business opportunities.">
+    <title>Solanki Business — How We Do Business Together</title>
+    <meta name="description" content="Solanki Business is the commercial platform of the Solanki ecosystem. Partner, commercialize and grow — across capital, advisory, digital and studios.">
+    <meta property="og:title" content="Solanki Business — How We Do Business Together">
+    <meta property="og:description" content="Partner, commercialize and grow. The commercial platform of the Solanki ecosystem.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://solanki.biz">
     <link rel="canonical" href="https://solanki.biz/">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23E2DBD6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%231A1C1E' letter-spacing='2'%3ES%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -30,385 +29,285 @@
         }
     }
     </script>
-
-    <style>
-        /* HOME — Hero */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 120px 24px 80px;
-        }
-        .hero-label {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.6rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text-mid);
-            margin-bottom: 32px;
-        }
-        .hero h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 300;
-            letter-spacing: 1px;
-            margin-bottom: 24px;
-            max-width: 700px;
-        }
-        .hero p {
-            font-size: 0.95rem;
-            font-weight: 300;
-            color: var(--text-mid);
-            max-width: 540px;
-            line-height: 1.8;
-            margin-bottom: 48px;
-        }
-        .hero-ctas {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        /* HOME — Mora Sol Brand Cards */
-        .brands-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-        .brand-card {
-            background: var(--bg-card);
-            padding: 40px 32px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .brand-card:hover { transform: translateY(-2px); }
-        .brand-label {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.55rem;
-            font-weight: 400;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text-mid);
-        }
-        .brand-name { font-size: 1.4rem; }
-        .brand-tagline {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1rem;
-            font-weight: 400;
-            font-style: italic;
-            color: var(--text-mid);
-        }
-        .brand-items { list-style: none; padding: 0; margin-top: 8px; }
-        .brand-items li {
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: var(--text-mid);
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(212, 196, 176, 0.3);
-        }
-        .brand-items li:last-child { border-bottom: none; }
-        .brand-cta {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.6rem;
-            font-weight: 400;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--text);
-            text-decoration: none;
-            margin-top: auto;
-            padding-top: 16px;
-            transition: opacity 0.3s;
-        }
-        .brand-cta:hover { opacity: 0.5; }
-        .brand-cta::after { content: ' →'; }
-
-        /* HOME — Pathways */
-        .pathways-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
-        .pathway-card {
-            border: 1px solid var(--accent);
-            padding: 28px 24px;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .pathway-card:hover {
-            background: var(--bg-card);
-            border-color: var(--bg-card);
-        }
-        .pathway-title {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-bottom: 8px;
-        }
-        .pathway-desc {
-            font-size: 0.78rem;
-            font-weight: 300;
-            color: var(--text-mid);
-            line-height: 1.6;
-        }
-
-        /* HOME — Ecosystem */
-        .ecosystem-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        .eco-card { padding: 32px; border: 1px solid var(--accent); }
-        .eco-card.active { background: var(--bg-card); border-color: var(--bg-card); }
-        .eco-domain {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-        .eco-label {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: var(--text-mid);
-            margin-bottom: 16px;
-        }
-        .eco-list { list-style: none; padding: 0; }
-        .eco-list li { font-size: 0.78rem; font-weight: 300; color: var(--text-mid); padding: 4px 0; }
-        .eco-sub { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .eco-sub-card { padding: 24px 32px; background: rgba(226, 219, 214, 0.3); }
-
-        @media (max-width: 600px) {
-            .ecosystem-grid { grid-template-columns: 1fr; }
-            .eco-sub { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header id="header">
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <div class="hamburger-lines"><span></span><span></span></div>
-        </button>
-        <a href="/" class="header-logo">
-            <div class="logo-mark">S</div>
-            <div class="logo-divider"></div>
-            <div class="logo-text">
-                <span class="logo-name">SOLANKI</span>
-                <span class="logo-sub">BUSINESS</span>
-            </div>
-        </a>
-        <nav class="nav-desktop">
-            <a href="partnerships.html">Partnerships</a>
-            <a href="solutions.html">Solutions</a>
-            <a href="network.html">Network</a>
-            <a href="https://solanki.co" target="_blank">About</a>
-        </nav>
-        <div class="header-right">
-            <a href="connect.html" class="connect-btn">Partner with us</a>
-        </div>
-    </header>
+<!-- HEADER -->
+<header id="header">
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <div class="hamburger-lines"><span></span><span></span></div>
+  </button>
+  <a href="/" class="header-logo">
+    <div class="logo-mark">S</div>
+    <div class="logo-divider"></div>
+    <div class="logo-text">
+      <span class="logo-name">SOLANKI</span>
+      <span class="logo-sub">BUSINESS</span>
+    </div>
+  </a>
+  <nav class="header-nav">
+    <a class="nv" href="partnerships.html">Partnerships</a>
+    <a class="nv" href="commercialization.html">Commercialization</a>
+    <a class="nv" href="solutions.html">Solutions</a>
+    <a class="nv" href="network.html">Network</a>
+    <a class="nv" href="https://solanki.co" style="color: var(--taupe)">Solanki.co ↗</a>
+  </nav>
+  <div class="header-right">
+    <a class="bt" href="connect.html" style="background: var(--charcoal); color: var(--ivory)">Start a conversation</a>
+  </div>
+</header>
 
-    <!-- MOBILE NAV -->
-    <div class="nav-overlay" id="navOverlay">
+<!-- MOBILE NAV -->
+<div class="nav-overlay" id="navOverlay">
+  <a href="partnerships.html">Partnerships</a>
+  <a href="commercialization.html">Commercialization</a>
+  <a href="solutions.html">Solutions</a>
+  <a href="network.html">Network</a>
+  <div class="nav-sep"></div>
+  <a href="connect.html">Connect</a>
+  <a href="https://solanki.co">solanki.co</a>
+</div>
+
+<!-- HERO -->
+<section style="position: relative; min-height: 760px; display: flex; align-items: flex-end; background: #3B3731; color: var(--ivory); margin-top: 68px">
+  <div class="pic-slot" style="position: absolute; inset: 0; width: 100%; height: 100%; justify-content: flex-end; padding: 24px; letter-spacing: .1em">Hero photograph</div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(26,28,30,.78), rgba(26,28,30,.12) 62%)"></div>
+  <div class="wrap" style="position: relative; width: 100%; padding-bottom: 72px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 28px; max-width: 760px">
+      <div class="lb" style="color: var(--stone)">Partner · Commercialize · Grow</div>
+      <h1 style="font-size: clamp(54px,7.4vw,108px); line-height: .96; letter-spacing: -.01em">Better business.<br><em style="font-weight: 300">Together.</em></h1>
+      <p style="font-size: 19px; line-height: 1.6; font-weight: 300; max-width: 540px; color: var(--linen)">We bring the right people, products and opportunities to the same table, and structure the terms so everyone at it does well.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+        <a class="bt" href="connect.html" style="background: var(--ivory); color: var(--charcoal)">Start a conversation</a>
+        <a href="partnerships.html" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); padding: 16px 0">How we partner →</a>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font: 400 13px/1.5 Inter,sans-serif; color: var(--stone); border-left: 1px solid rgba(252,250,247,.4); padding-left: 20px">
+      <span><span style="letter-spacing: .12em">SOLANKI.CO</span> — who we are</span>
+      <span style="color: var(--ivory)"><span style="letter-spacing: .12em">SOLANKI.BIZ</span> — how we do business</span>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY MEETS CAPABILITY -->
+<section style="padding: 128px 0">
+  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px,100%), 1fr)); gap: 56px 96px">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <div class="lb">Start with what you have</div>
+      <h2 style="font-size: clamp(38px,4.4vw,60px); line-height: 1.05">Opportunity meets capability.</h2>
+      <p style="font-size: 17px; line-height: 1.75; font-weight: 300; color: var(--bark); max-width: 460px">Most good business is two parties each holding half of something. A product without a market. Customers without a next offering. Expertise without the right engagement. Tell us which half you hold.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; border-bottom: 1px solid var(--sand)">
+      <a class="rw" href="connect.html?path=product" style="display: grid; grid-template-columns: 44px 1fr 20px; gap: 16px; align-items: baseline; padding: 28px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span style="font: italic 300 22px/1 'Cormorant Garamond',serif; color: var(--taupe)">01</span>
+        <span style="display: flex; flex-direction: column; gap: 8px"><span style="font: 400 28px/1.15 'Cormorant Garamond',serif">I have a product</span><span style="font-size: 15px; line-height: 1.5; color: var(--taupe)">Bring it to market through partners who already hold the customers.</span></span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="rw" href="connect.html?path=customers" style="display: grid; grid-template-columns: 44px 1fr 20px; gap: 16px; align-items: baseline; padding: 28px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span style="font: italic 300 22px/1 'Cormorant Garamond',serif; color: var(--taupe)">02</span>
+        <span style="display: flex; flex-direction: column; gap: 8px"><span style="font: 400 28px/1.15 'Cormorant Garamond',serif">I have customers</span><span style="font-size: 15px; line-height: 1.5; color: var(--taupe)">Add vetted products and services to what you already sell.</span></span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="rw" href="connect.html?path=problem" style="display: grid; grid-template-columns: 44px 1fr 20px; gap: 16px; align-items: baseline; padding: 28px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span style="font: italic 300 22px/1 'Cormorant Garamond',serif; color: var(--taupe)">03</span>
+        <span style="display: flex; flex-direction: column; gap: 8px"><span style="font: 400 28px/1.15 'Cormorant Garamond',serif">I have a business problem</span><span style="font-size: 15px; line-height: 1.5; color: var(--taupe)">Get the right mix of advice, software and delivery, with one point of contact.</span></span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a class="rw" href="connect.html?path=capital" style="display: grid; grid-template-columns: 44px 1fr 20px; gap: 16px; align-items: baseline; padding: 28px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span style="font: italic 300 22px/1 'Cormorant Garamond',serif; color: var(--taupe)">04</span>
+        <span style="display: flex; flex-direction: column; gap: 8px"><span style="font: 400 28px/1.15 'Cormorant Garamond',serif">I have expertise or capital</span><span style="font-size: 15px; line-height: 1.5; color: var(--taupe)">Join an engagement, co-deliver, or explore an operating partnership.</span></span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- THREE THINGS — Charcoal band -->
+<section style="background: var(--charcoal); color: var(--ivory); padding: 120px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 72px">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+      <div class="lb" style="color: var(--on-dark-label)">What this platform does</div>
+      <h2 style="font-size: clamp(38px,4.4vw,60px); line-height: 1.05">Three things, done properly.</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px,100%), 1fr)); gap: 48px 64px">
+      <div style="display: flex; flex-direction: column; gap: 18px; border-top: 1px solid var(--on-dark-rule); padding-top: 28px">
+        <span style="font: italic 300 20px/1 'Cormorant Garamond',serif; color: var(--on-dark-label)">i.</span>
+        <h3 style="font-size: 40px; line-height: 1">Partner</h3>
+        <p style="font-size: 16px; line-height: 1.7; font-weight: 300; color: var(--on-dark-secondary)">Establish the right relationships: distribution, delivery, referral, creative and capital. Each one with a stated commercial model.</p>
+        <a href="partnerships.html" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); padding: 16px 0">Partnership types →</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px; border-top: 1px solid var(--on-dark-rule); padding-top: 28px">
+        <span style="font: italic 300 20px/1 'Cormorant Garamond',serif; color: var(--on-dark-label)">ii.</span>
+        <h3 style="font-size: 40px; line-height: 1">Commercialize</h3>
+        <p style="font-size: 16px; line-height: 1.7; font-weight: 300; color: var(--on-dark-secondary)">Turn a working product or capability into something a customer can buy: positioned, packaged, priced and supported.</p>
+        <a href="commercialization.html" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); padding: 16px 0">From product to market →</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px; border-top: 1px solid var(--on-dark-rule); padding-top: 28px">
+        <span style="font: italic 300 20px/1 'Cormorant Garamond',serif; color: var(--on-dark-label)">iii.</span>
+        <h3 style="font-size: 40px; line-height: 1">Grow</h3>
+        <p style="font-size: 16px; line-height: 1.7; font-weight: 300; color: var(--on-dark-secondary)">Distribute solutions and deliver engagements through the network, with revenue shared on terms agreed up front.</p>
+        <a href="solutions.html" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); padding: 16px 0">The solutions portfolio →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUR DISCIPLINES -->
+<section style="padding: 128px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 64px">
+      <div style="display: flex; flex-direction: column; gap: 20px; max-width: 640px">
+        <div class="lb">The Mora Sol platform</div>
+        <h2 style="font-size: clamp(38px,4.4vw,60px); line-height: 1.05">Four disciplines. Shared ambition.</h2>
+      </div>
+      <p style="font-size: 16px; line-height: 1.7; font-weight: 300; color: var(--bark); max-width: 400px">Solanki.co explains what each one is. Here is what each one lets you do with us.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px,100%), 1fr)); gap: 48px 28px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div class="pic-slot" style="width: 100%; aspect-ratio: 4/5">Capital photograph</div>
+        <div class="lb" style="margin-top: 10px">Mora Sol</div>
+        <h3 style="font-size: 36px; line-height: 1">Capital <em style="font-size: 20px; color: var(--taupe)">— invest</em></h3>
+        <p style="font-size: 15px; line-height: 1.65; color: var(--bark)">Operating partnerships, acquisition opportunities and aligned investment relationships.</p>
+        <a href="partnerships.html#capital" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 14px 0">Partner with Capital →</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div class="pic-slot" style="width: 100%; aspect-ratio: 4/5">Advisory photograph</div>
+        <div class="lb" style="margin-top: 10px">Mora Sol</div>
+        <h3 style="font-size: 36px; line-height: 1">Advisory <em style="font-size: 20px; color: var(--taupe)">— transform</em></h3>
+        <p style="font-size: 15px; line-height: 1.65; color: var(--bark)">Joint engagements, specialist networks, referrals and delivery partnerships.</p>
+        <a href="partnerships.html#advisory" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 14px 0">Partner with Advisory →</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div class="pic-slot" style="width: 100%; aspect-ratio: 4/5">Digital photograph</div>
+        <div class="lb" style="margin-top: 10px">Mora Sol</div>
+        <h3 style="font-size: 36px; line-height: 1">Digital <em style="font-size: 20px; color: var(--taupe)">— innovate</em></h3>
+        <p style="font-size: 15px; line-height: 1.65; color: var(--bark)">Product distribution, software licensing, technology partnerships and implementation.</p>
+        <a href="commercialization.html" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 14px 0">Partner with Digital →</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div class="pic-slot" style="width: 100%; aspect-ratio: 4/5">Studios photograph</div>
+        <div class="lb" style="margin-top: 10px">Mora Sol</div>
+        <h3 style="font-size: 36px; line-height: 1">Studios <em style="font-size: 20px; color: var(--taupe)">— create</em></h3>
+        <p style="font-size: 15px; line-height: 1.65; color: var(--bark)">Joint creative offerings, launch packages and marketing partnerships.</p>
+        <a href="partnerships.html#studios" style="font: 400 12px/1 Inter,sans-serif; letter-spacing: .16em; text-transform: uppercase; padding: 14px 0">Partner with Studios →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FROM PRODUCT TO MARKET — Linen band -->
+<section style="background: var(--linen); padding: 120px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+    <div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+      <div class="lb">Commercialization</div>
+      <h2 style="font-size: clamp(38px,4.4vw,60px); line-height: 1.05">From product to market.</h2>
+      <p style="font-size: 17px; line-height: 1.75; font-weight: 300; color: var(--bark)">Good software often stalls for want of distribution, and good distributors run short of things worth selling. We sit between the two.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%), 1fr)); gap: 0; border: 1px solid var(--sand); background: var(--ivory)">
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-right: 1px solid var(--sand); border-bottom: 1px solid var(--sand); margin: 0 -1px -1px 0">
+        <div class="lb">Product partners</div>
+        <p style="font: 400 24px/1.2 'Cormorant Garamond',serif">Software vendors, AI startups, independent developers</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; background: var(--charcoal); color: var(--ivory); border-right: 1px solid var(--sand); border-bottom: 1px solid var(--sand); margin: 0 -1px -1px 0">
+        <div class="lb" style="color: var(--on-dark-label)">Solanki Business</div>
+        <p style="font: 400 24px/1.2 'Cormorant Garamond',serif">Validate · Package · Commercialize · Distribute</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-right: 1px solid var(--sand); border-bottom: 1px solid var(--sand); margin: 0 -1px -1px 0">
+        <div class="lb">Distribution partners</div>
+        <p style="font: 400 24px/1.2 'Cormorant Garamond',serif">MSPs, resellers, agencies, accounting and consulting firms</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 32px 28px; border-right: 1px solid var(--sand); border-bottom: 1px solid var(--sand); margin: 0 -1px -1px 0">
+        <div class="lb">Business customers</div>
+        <p style="font: 400 24px/1.2 'Cormorant Garamond',serif">Adoption, shared revenue, recurring relationships</p>
+      </div>
+    </div>
+    <div><a class="bt" href="commercialization.html" style="background: var(--charcoal); color: var(--ivory)">How commercialization works</a></div>
+  </div>
+</section>
+
+<!-- CURRENTLY SEEKING -->
+<section style="padding: 128px 0">
+  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px,100%), 1fr)); gap: 56px 96px">
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <div class="lb">Open now</div>
+      <h2 style="font-size: clamp(38px,4.4vw,60px); line-height: 1.05">Currently seeking.</h2>
+      <p style="font-size: 17px; line-height: 1.75; font-weight: 300; color: var(--bark); max-width: 440px">A short, honest list of where a conversation is most likely to become work. We update it as engagements open and close.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; border-bottom: 1px solid var(--sand)">
+      <a class="rw" href="connect.html" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span class="lb">Digital · Distribution</span><span style="font: 400 26px/1.2 'Cormorant Garamond',serif">Distribution partners for business AI applications</span>
+      </a>
+      <a class="rw" href="connect.html" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span class="lb">Digital · Commercialization</span><span style="font: 400 26px/1.2 'Cormorant Garamond',serif">Established SaaS products seeking new sales channels</span>
+      </a>
+      <a class="rw" href="connect.html" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span class="lb">Advisory · Joint delivery</span><span style="font: 400 26px/1.2 'Cormorant Garamond',serif">Independent manufacturing transformation specialists</span>
+      </a>
+      <a class="rw" href="connect.html" style="display: flex; flex-direction: column; gap: 10px; padding: 24px 8px; border-top: 1px solid var(--sand); text-decoration: none; color: var(--charcoal)">
+        <span class="lb">Studios · Creative collaboration</span><span style="font: 400 26px/1.2 'Cormorant Garamond',serif">Production partners for hospitality clients</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER NOTE — Stone band -->
+<section style="background: var(--stone); padding: 120px 0">
+  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px,100%), 1fr)); gap: 56px 96px; align-items: center">
+    <div class="pic-slot" style="width: 100%; max-width: 460px; aspect-ratio: 4/5; background: #CFC6BD; color: #3B3731">Portrait of Nitin</div>
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <div class="lb" style="color: var(--bark)">From the founder</div>
+      <p style="font: 300 clamp(28px,3vw,40px)/1.25 'Cormorant Garamond',serif">I believe the best businesses are built with other people, not around them. Solanki Business exists so a product can find its market, a firm can find its next offering, and good operators can find each other, on terms that work for both sides.</p>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font: 500 15px/1.3 Inter,sans-serif">Nitin Solanki</span>
+        <span style="font-size: 14px; color: var(--bark)">Founder, Solanki</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding: 136px 0; text-align: center">
+  <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 28px">
+    <h2 style="font-size: clamp(44px,5.6vw,80px); line-height: 1">What could we build <em>together?</em></h2>
+    <p style="font-size: 17px; line-height: 1.7; font-weight: 300; color: var(--bark); max-width: 460px">Every inquiry is read personally. Expect a reply within two business days.</p>
+    <a class="bt" href="connect.html" style="background: var(--charcoal); color: var(--ivory)">Start a conversation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font: 300 22px/1 'Cormorant Garamond',serif; letter-spacing: .18em">SOLANKI</span>
+        <span style="font-size: 14px; line-height: 1.6; color: var(--taupe)">Business. The commercial platform of the Solanki ecosystem.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span class="lb" style="margin-bottom: 8px">Do business</span>
         <a href="partnerships.html">Partnerships</a>
+        <a href="commercialization.html">Commercialization</a>
         <a href="solutions.html">Solutions</a>
         <a href="network.html">Network</a>
-        <div class="nav-divider"></div>
-        <a href="connect.html">Connect</a>
-        <a href="https://solanki.co" target="_blank">solanki.co</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span class="lb" style="margin-bottom: 8px">The ecosystem</span>
+        <a href="https://solanki.co">solanki.co — corporate</a>
+        <a href="https://academy.solanki.co">academy.solanki.co</a>
+        <a href="https://portal.solanki.co">portal.solanki.co — partner login</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span class="lb" style="margin-bottom: 8px">Contact</span>
+        <a href="connect.html">Start a conversation</a>
+        <a href="mailto:nitin@solanki.co">nitin@solanki.co</a>
+      </div>
     </div>
+    <div class="footer-bottom">
+      <span>&copy; <script>document.write(new Date().getFullYear())</script> Solanki Co. All rights reserved.</span>
+      <span style="display: flex; gap: 24px"><a href="https://solanki.co/privacy.html">Privacy</a><a href="https://solanki.co/terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-label">A Partnership-Led Ecosystem</div>
-        <h1>Better business. Together.</h1>
-        <p>Connecting capital, expertise, technology and creativity to unlock new commercial opportunities.</p>
-        <div class="hero-ctas">
-            <a href="partnerships.html" class="btn-primary">Explore partnerships</a>
-            <a href="connect.html" class="btn-secondary">Connect with us</a>
-        </div>
-    </section>
-
-    <!-- MORA SOL BRANDS -->
-    <section id="brands">
-        <div class="section-inner">
-            <div class="section-label">The Mora Sol Ecosystem</div>
-            <h2 class="section-title">Four brands. One ecosystem.</h2>
-            <p class="section-desc">Each Mora Sol brand represents a distinct capability. Solanki.biz is where they come together commercially — through partnerships, products and shared opportunities.</p>
-
-            <div class="brands-grid">
-                <div class="brand-card">
-                    <div class="brand-label">Mora Sol</div>
-                    <div class="brand-name">Capital</div>
-                    <div class="brand-tagline">Invest and grow together.</div>
-                    <ul class="brand-items">
-                        <li>Investment partnerships</li>
-                        <li>Business acquisition opportunities</li>
-                        <li>Joint venture opportunities</li>
-                        <li>Capital and financing partnerships</li>
-                    </ul>
-                    <a href="partnerships.html#capital" class="brand-cta">Connect with capital</a>
-                </div>
-
-                <div class="brand-card">
-                    <div class="brand-label">Mora Sol</div>
-                    <div class="brand-name">Advisory</div>
-                    <div class="brand-tagline">Solve business challenges together.</div>
-                    <ul class="brand-items">
-                        <li>Independent consulting network</li>
-                        <li>Joint consulting engagements</li>
-                        <li>Executive and industry expertise</li>
-                        <li>Referral and delivery partnerships</li>
-                    </ul>
-                    <a href="partnerships.html#advisory" class="brand-cta">Explore advisory</a>
-                </div>
-
-                <div class="brand-card">
-                    <div class="brand-label">Mora Sol</div>
-                    <div class="brand-name">Digital</div>
-                    <div class="brand-tagline">Build and commercialize together.</div>
-                    <ul class="brand-items">
-                        <li>Software product marketplace</li>
-                        <li>AI applications and agents</li>
-                        <li>Developer partnerships</li>
-                        <li>Technology implementation</li>
-                    </ul>
-                    <a href="partnerships.html#digital" class="brand-cta">Bring tech to market</a>
-                </div>
-
-                <div class="brand-card">
-                    <div class="brand-label">Mora Sol</div>
-                    <div class="brand-name">Studios</div>
-                    <div class="brand-tagline">Create and communicate together.</div>
-                    <ul class="brand-items">
-                        <li>Creative partner network</li>
-                        <li>Branding and content packages</li>
-                        <li>Photography and video production</li>
-                        <li>Product launch services</li>
-                    </ul>
-                    <a href="partnerships.html#studios" class="brand-cta">Creative collaborations</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PATHWAYS -->
-    <section id="pathways" style="background: var(--bg-card);">
-        <div class="section-inner">
-            <div class="section-label">Business Exchange</div>
-            <h2 class="section-title">What brings you to Solanki?</h2>
-            <p class="section-desc">Start with what you have or what you need. We'll help connect you with the right capabilities, partners and opportunities.</p>
-
-            <div class="pathways-grid">
-                <a href="connect.html?path=product" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have a product</div>
-                    <div class="pathway-desc">Help me commercialize and distribute it.</div>
-                </a>
-                <a href="connect.html?path=customers" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have customers</div>
-                    <div class="pathway-desc">Help me find products and services to offer.</div>
-                </a>
-                <a href="connect.html?path=problem" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have a business problem</div>
-                    <div class="pathway-desc">Help me find the right solution.</div>
-                </a>
-                <a href="connect.html?path=expertise" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have expertise</div>
-                    <div class="pathway-desc">Help me find commercial opportunities.</div>
-                </a>
-                <a href="connect.html?path=capital" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have capital</div>
-                    <div class="pathway-desc">Explore potential investment partnerships.</div>
-                </a>
-                <a href="connect.html?path=idea" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have a business idea</div>
-                    <div class="pathway-desc">Help me find the right partners.</div>
-                </a>
-                <a href="connect.html?path=delivery" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I have delivery capabilities</div>
-                    <div class="pathway-desc">Explore joint client engagements.</div>
-                </a>
-                <a href="connect.html?path=collaborate" class="pathway-card" style="background: var(--bg);">
-                    <div class="pathway-title">I want to collaborate</div>
-                    <div class="pathway-desc">Discover strategic partnership opportunities.</div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ECOSYSTEM -->
-    <section id="ecosystem">
-        <div class="section-inner">
-            <div class="section-label">The Solanki Ecosystem</div>
-            <h2 class="section-title">One brand. One ecosystem.</h2>
-            <p class="section-desc">Our domains work together — each serving a distinct purpose within a shared infrastructure.</p>
-
-            <div class="ecosystem-grid">
-                <div class="eco-card">
-                    <div class="eco-domain">solanki.co</div>
-                    <div class="eco-label">Corporate platform</div>
-                    <ul class="eco-list">
-                        <li>Brand and identity</li>
-                        <li>Capabilities and services</li>
-                        <li>Experience and credibility</li>
-                        <li>Thought leadership</li>
-                    </ul>
-                </div>
-
-                <div class="eco-card active">
-                    <div class="eco-domain">solanki.biz</div>
-                    <div class="eco-label">Commercial platform</div>
-                    <ul class="eco-list">
-                        <li>Partnerships</li>
-                        <li>Products and solutions</li>
-                        <li>Business opportunities</li>
-                        <li>Distribution network</li>
-                    </ul>
-                </div>
-
-                <div class="eco-sub">
-                    <div class="eco-sub-card">
-                        <div class="eco-domain">academy.solanki.co</div>
-                        <div class="eco-label">Education and personal mastery</div>
-                    </div>
-                    <div class="eco-sub-card">
-                        <div class="eco-domain">portal.solanki.co</div>
-                        <div class="eco-label">Client, investor and partner workspace</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-brand">SOLANKI.BIZ</div>
-        <div class="footer-tagline">Part of the Solanki ecosystem</div>
-        <div class="footer-links">
-            <a href="partnerships.html">Partnerships</a>
-            <a href="solutions.html">Solutions</a>
-            <a href="network.html">Network</a>
-            <a href="connect.html">Connect</a>
-            <a href="https://solanki.co" target="_blank">solanki.co</a>
-        </div>
-        <div class="footer-divider"></div>
-        <div class="footer-legal">
-            &copy; 2027 Solanki Co. All rights reserved. &nbsp;·&nbsp;
-            <a href="https://solanki.co/privacy.html">Privacy</a> &nbsp;·&nbsp;
-            <a href="https://solanki.co/terms.html">Terms</a>
-        </div>
-    </footer>
-
-    <script src="nav.js"></script>
+<script src="nav.js"></script>
 </body>
 </html>
