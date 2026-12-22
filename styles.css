@@ -395,6 +395,7 @@ footer {
 .dot-pilot        { width: 9px; height: 9px; border-radius: 50%; background: var(--driftwood); display: inline-block; }
 .dot-development  { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--taupe); box-sizing: border-box; display: inline-block; }
 
+[id] { scroll-margin-top: 96px; }
 .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 [hidden] { display:none !important; }
 
