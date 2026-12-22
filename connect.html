@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connect — Solanki Business</title>
-    <meta name="description" content="Start a conversation. Three short steps — tell us which half you hold, give us the facts that matter, and where to reach you.">
+    <meta name="description" content="Start a conversation. Three short steps — tell us what you bring, give us the facts that matter, and where to reach you.">
     <link rel="canonical" href="https://solanki.biz/connect.html">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23E2DBD6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='300' fill='%231A1C1E' letter-spacing='2'%3ES%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
     <div style="display:flex;flex-direction:column;gap:28px">
       <div class="lb">Start a conversation</div>
       <h1 style="font-size:clamp(46px,5.4vw,80px);line-height:1">Let's explore what's <em>possible.</em></h1>
-      <p style="font-size:17px;line-height:1.75;font-weight:300;color:var(--bark);max-width:420px">Three short steps. Tell us which half you hold, give us the two or three facts that matter for it, and where to reach you.</p>
+      <p style="font-size:17px;line-height:1.75;font-weight:300;color:var(--bark);max-width:420px">Three short steps. Tell us what you bring, give us the two or three facts that matter for it, and where to reach you.</p>
       <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--sand);padding-top:24px;max-width:420px">
         <span style="font-size:15px;line-height:1.6">Every inquiry is read personally. Expect a reply within two business days.</span>
         <span style="font-size:15px;line-height:1.6;color:var(--bark)">Prefer email? <a href="mailto:nitin@solanki.co">nitin@solanki.co</a></span>
@@ -39,6 +39,8 @@
 
     <form id="connectForm" action="https://formspree.io/f/PLACEHOLDER" method="POST" style="display:flex;flex-direction:column;gap:56px;border-top:2px solid var(--charcoal);padding-top:36px">
       <input type="hidden" name="path" id="hiddenPath" value="">
+      <input type="hidden" name="regarding" id="hiddenAbout" value="">
+      <p id="aboutNote" hidden style="font-size:15px;line-height:1.5;padding:14px 18px;background:var(--linen);margin:-20px 0 -24px">Regarding: <strong id="aboutText" style="font-weight:500"></strong></p>
 
       <!-- STEP 1: Choose path -->
       <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:20px">
@@ -68,7 +70,7 @@
       <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:24px">
         <legend style="padding:0;margin-bottom:20px;display:flex;align-items:baseline;gap:14px"><span style="font:italic 300 22px/1 'Cormorant Garamond',serif;color:var(--taupe)">03</span><span style="font:400 30px/1.15 'Cormorant Garamond',serif">Where can we reach you?</span></legend>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px">
-          <div style="display:flex;flex-direction:column;gap:8px"><label for="nm" class="lb">Name</label><input id="nm" name="name" type="text" autocomplete="name" class="form-input"></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><label for="nm" class="lb">Name</label><input id="nm" name="name" type="text" autocomplete="name" class="form-input" required></div>
           <div style="display:flex;flex-direction:column;gap:8px"><label for="em" class="lb">Email</label><input id="em" name="email" type="email" autocomplete="email" class="form-input" required></div>
           <div style="display:flex;flex-direction:column;gap:8px"><label for="co" class="lb">Company</label><input id="co" name="company" type="text" autocomplete="organization" class="form-input"></div>
           <div style="display:flex;flex-direction:column;gap:8px"><label for="ph" class="lb">Phone, optional</label><input id="ph" name="phone" type="tel" autocomplete="tel" class="form-input"></div>
@@ -146,7 +148,28 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', render);
+  function init() {
+    var about = (params.get('about') || '').slice(0, 80);
+    if (about) {
+      document.getElementById('hiddenAbout').value = about;
+      document.getElementById('aboutText').textContent = about;
+      document.getElementById('aboutNote').hidden = false;
+    }
+    render();
+    /* Until a form endpoint is connected, the inquiry opens as a ready-to-send email. */
+    var form = document.getElementById('connectForm');
+    form.addEventListener('submit', function (e) {
+      if (form.action.indexOf('PLACEHOLDER') === -1) return;
+      e.preventDefault();
+      var cur = PATHS[currentPath], v = function (id) { return document.getElementById(id).value.trim(); };
+      var lines = [cur.label, about ? 'Regarding: ' + about : '', '', cur.q1 + ': ' + v('q1'),
+        cur.pillLabel + ': ' + (currentPill || '-'), cur.q2 + ':', v('q2'), '',
+        'Name: ' + v('nm'), 'Email: ' + v('em'), 'Company: ' + v('co'), 'Phone: ' + v('ph')].filter(function (l, i) { return l !== '' || i === 2 || i === 7; });
+      location.href = 'mailto:nitin@solanki.co?subject=' + encodeURIComponent('Solanki Business inquiry: ' + (about || cur.brand)) + '&body=' + encodeURIComponent(lines.join('\n'));
+      document.getElementById('routeNote').textContent = 'Your email app should open with the inquiry ready to send. If it does not, write to nitin@solanki.co.';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
 </body>

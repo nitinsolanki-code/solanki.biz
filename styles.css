@@ -107,10 +107,11 @@ header {
     top: 0; left: 0; right: 0;
     z-index: 1000;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 32px;
+    gap: 8px 24px;
+    min-height: 68px;
     padding: 14px clamp(20px, 4vw, 48px);
     background: rgba(252,250,247,.96);
     backdrop-filter: blur(12px);
@@ -394,10 +395,44 @@ footer {
 .dot-pilot        { width: 9px; height: 9px; border-radius: 50%; background: var(--driftwood); display: inline-block; }
 .dot-development  { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--taupe); box-sizing: border-box; display: inline-block; }
 
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+[hidden] { display:none !important; }
+
+.flt {
+    min-height: 44px; padding: 0 20px; cursor: pointer;
+    background: transparent; color: var(--charcoal); border: 1px solid var(--sand);
+    font: 500 11px/1 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase;
+}
+.flt[aria-pressed="true"] { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+
+.lg td.enq { padding-right: 0; white-space: nowrap; }
+.lg td.enq a { font: 500 11px/1.4 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; display: inline-block; padding: 6px 0; }
+
+/* Ledger becomes stacked entries on narrow screens */
+@media (max-width: 860px) {
+    .lg-wrap { overflow: visible !important; }
+    .lg { min-width: 0; display: block; }
+    .lg thead { display: none; }
+    .lg tbody, .lg tr, .lg th, .lg td { display: block; }
+    .lg tbody tr { padding: 24px 0; border-bottom: 1px solid var(--sand); }
+    .lg tbody tr:last-child { border-bottom-color: var(--charcoal); }
+    .lg tbody th { padding: 0 0 8px; border: 0; }
+    .lg tbody td { padding: 8px 0; border: 0; }
+    .lg tbody td[data-label]::before {
+        content: attr(data-label); display: block; margin-bottom: 2px;
+        font: 500 11px/1.4 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--taupe);
+    }
+    header .bt { padding: 0 14px; min-height: 44px; }
+}
+
 /* ============================================
    RESPONSIVE
    ============================================ */
-@media (min-width: 768px) {
+@media (max-width: 600px) {
+    .header-right { display: none; }
+    header { justify-content: flex-start; }
+}
+@media (min-width: 1120px) {
     .hamburger { display: none; }
     .header-nav { display: flex; }
 }
